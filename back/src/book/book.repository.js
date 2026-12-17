@@ -32,7 +32,39 @@ function createBookRepository(knex, table = books) {
     return books;
   };
 
-  return { list };
+  /**
+   * @param {number} isbn - 本の isbn
+   * @return {Promise<Object|undefined>} id に合致する本データ、不合致の場合は undefined
+   */
+  const findByIsbn = async (isbn) => {
+    const result = books.find((book) => book.isbn === isbn);
+    // console.log("++++++++++++", result);
+    // if (result === -1) return;
+    return result;
+  };
+
+  /**
+   * @param {Object} - 作成する新規本データ
+   * @return {Promise<Object>} - 作成された本の全データ
+   */
+  const create = async (payload) => {
+    books.push(payload);
+    // console.log("repo+++++++++++", payload);
+    return payload;
+  };
+
+  /**
+   * @param {number} isbn - 本のisbn
+   * @return {Promise<Object>} - 削除された本のすべてのデータ
+   */
+  const remove = async (isbn) => {
+    // const returnData = await knex.table(table).where({ id: id }).del('*');
+    const result = books.find((book) => book.isbn === isbn);
+    // console.log("remove", result);
+    return result;
+  };
+
+  return { list, findByIsbn, create, remove };
 }
 
 module.exports = { createBookRepository };

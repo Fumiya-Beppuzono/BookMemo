@@ -1,0 +1,156 @@
+const chai = require("chai");
+const chaiHttp = require("chai-http");
+const { setupServer } = require("../src/server");
+const { json } = require("express");
+
+const app = setupServer();
+const expect = chai.expect;
+chai.use(chaiHttp);
+
+describe("GET /memos", () => {
+  let request;
+
+  before(() => {
+    request = chai.request(app).keepOpen();
+  });
+
+  after(() => {
+    request.close();
+  });
+
+  it("should return status 200", async () => {
+    const response = await request.get("/memos/1");
+    expect(response).to.have.status(200);
+  });
+
+  it("should return arry", async () => {
+    const response = await request.get("/memos/1");
+    const memos = JSON.parse(response.text).data;
+    expect(memos).to.be.a("array");
+  });
+
+  it("should return id1 book memo list", async () => {
+    const response = await request.get("/memos/1");
+    const memos = JSON.parse(response.text).data;
+    // console.log(memos);
+    if (memos.length) {
+      expect(memos[0]).to.be.a("object");
+      expect(memos[0]).to.has.property("id");
+      expect(memos[0]).to.has.property("bookId");
+      expect(memos[0]).to.has.property("page");
+      expect(memos[0]).to.has.property("text");
+      expect(memos[0]).to.has.property("timestamp");
+    }
+  });
+
+  it("should retrun status 404 that memo already exists", async () => {
+    const response = await request.post("/memos/1/100");
+    expect(response).to.have.status(404);
+  });
+});
+
+describe("POST /memos", () => {
+  let request;
+
+  before(() => {
+    request = chai.request(app).keepOpen();
+  });
+
+  after(() => {
+    request.close();
+  });
+
+  it("should retrun created memo data", async () => {
+    const response = await request.post("/memos").send({
+      bookId: 1,
+      page: 1000,
+      text: "1000page test memo",
+      timestamp: 1797552760000,
+    });
+    // responseはオブジェクト、response.textは文字列なので、一旦JSON.parseでオブジェクトにしてからdataを取り出す
+    const memo = await JSON.parse(response.text).data;
+    // console.log(memo);
+    expect(memo).to.be.deep.equal({
+      bookId: 1,
+      page: 1000,
+      text: "1000page test memo",
+      timestamp: 1797552760000,
+    });
+  });
+});
+
+describe("PUT /memos", () => {
+  let request;
+
+  before(() => {
+    request = chai.request(app).keepOpen();
+  });
+
+  after(() => {
+    request.close();
+  });
+
+  it("should retrun status 404", async () => {
+    const response = await request.put("/memos").send({
+      bookId: 10,
+      page: 100,
+      text: "edited test memo",
+      timestamp: 1797602760000,
+    });
+    // responseはオブジェクト、response.textは文字列なので、一旦JSON.parseでオブジェクトにしてからdataを取り出す
+    // console.log(memo);
+    expect(response).to.have.status(404);
+  });
+
+  it("should retrun edited memo data", async () => {
+    const response = await request.put("/memos").send({
+      bookId: 1,
+      page: 100,
+      text: "edited test memo",
+      timestamp: 1797602760000,
+    });
+    // responseはオブジェクト、response.textは文字列なので、一旦JSON.parseでオブジェクトにしてからdataを取り出す
+    const memo = await JSON.parse(response.text).data;
+    // console.log(memo);
+    expect(memo).to.be.deep.equal({
+      bookId: 1,
+      page: 100,
+      text: "edited test memo",
+      timestamp: 1797602760000,
+    });
+  });
+});
+
+describe("DELETE /memos/:bookId/:page", () => {
+  let request;
+
+  before(() => {
+    request = chai.request(app).keepOpen();
+  });
+
+  after(() => {
+    request.close();
+  });
+
+  it("should retrun status 404 that memo not exists", async () => {
+    const response = await request.delete("/memos/2/3000");
+    expect(response).to.have.status(404);
+  });
+
+  it("should retrun status 200 and deleted memo data", async () => {
+    const response = await request.delete("/memos/2/300");
+    expect(response).to.have.status(200);
+
+    // responseはオブジェクト、response.textは文字列なので、一旦JSON.parseでオブジェクトにしてからdataを取り出す
+    const book = await JSON.parse(response.text).data;
+
+    // console.log(book);
+    expect(book).to.be.deep.equal({
+      id: 3,
+      bookId: 2,
+      page: 300,
+      text: "300page test memo",
+      timestamp: 1797512760000,
+    });
+  });
+});
