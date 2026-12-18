@@ -8,6 +8,11 @@
     "test": "mocha test && npm run lint",
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
+    "make-migration": "npx knex migrate:make --knexfile knexfile.js",
+    "migrate-latest": "npx knex migrate:latest --knexfile knexfile.js",
+    "migrate-down": "npx knex migrate:down --knexfile knexfile.js",
+    "make-seed": "npx knex seed:make --knexfile knexfile.js",
+    "seed-data": "npx knex seed:run --knexfile knexfile.js",
     "build": "cd ../front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public"
   },
   "keywords": [],
@@ -29,6 +34,9 @@
     "mocha": "^10.8.2",
     "nodemon": "^3.1.14",
     "prettier": "^3.3.3",
-    "pretty-quick": "^4.0.0"
+    "pretty-quick": "^4.0.0",
+    "dotenv": "^18.0.10",
+    "knex": "^3.1.0",
+    "pg": "^8.13.1"
   }
 }

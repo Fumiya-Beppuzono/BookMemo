@@ -1,28 +1,32 @@
 const memos = [
   {
     id: 1,
-    bookId: 1,
+    book_id: 1,
+    user_id: 3,
     page: 100,
     text: "100page test memo",
     timestamp: 1797482760000,
   },
   {
     id: 2,
-    bookId: 1,
+    book_id: 2,
+    user_id: 4,
     page: 200,
     text: "200page test memo",
     timestamp: 1797502760000,
   },
   {
     id: 3,
-    bookId: 2,
+    book_id: 2,
+    user_id: 4,
     page: 300,
     text: "300page test memo",
     timestamp: 1797512760000,
   },
   {
     id: 4,
-    bookId: 2,
+    book_id: 3,
+    user_id: 1,
     page: 400,
     text: "400page test memo",
     timestamp: 1797532760000,
@@ -36,7 +40,7 @@ function createMemoRepository(knex, table = memos) {
    */
   const list = async (id) => {
     // return await knex.select().table(table).limit(limit);
-    return memos.filter((memo) => memo.bookId === id);
+    return memos.filter((memo) => memo.book_id === id);
   };
 
   /**
@@ -46,7 +50,7 @@ function createMemoRepository(knex, table = memos) {
    */
   const findByMemo = async (bookId, page) => {
     const result = memos.find(
-      (memo) => (memo.bookId === bookId) & (memo.page === page),
+      (memo) => (memo.book_id === bookId) & (memo.page === page),
     );
     // console.log("++++++++++++", result);
     // if (result === -1) return;
@@ -79,7 +83,7 @@ function createMemoRepository(knex, table = memos) {
     });
     // console.log(newMemos);
     const updated = newMemos.find(
-      (memo) => memo.bookId === payload.bookId && memo.page === payload.page,
+      (memo) => memo.book_id === payload.book_id && memo.page === payload.page,
     );
     return updated;
   };
@@ -92,10 +96,10 @@ function createMemoRepository(knex, table = memos) {
   const remove = async (bookId, page) => {
     // const returnData = await knex.table(table).where({ id: id }).del('*');
     const newMemos = memos.filter(
-      (memo) => !(memo.bookId === bookId && memo.page === page),
+      (memo) => !(memo.book_id === bookId && memo.page === page),
     );
     // console.log("remove", result);
-    return memos.find((memo) => memo.bookId === bookId && memo.page === page);
+    return memos.find((memo) => memo.book_id === bookId && memo.page === page);
   };
 
   return { list, findByMemo, create, update, remove };

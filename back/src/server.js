@@ -1,11 +1,13 @@
-const path = require("path");
 const express = require("express");
+const path = require("path");
+const db = require("./db");
 
 const knex = null;
 
 const { initBook } = require("./book/index");
 const { initMemo } = require("./memo");
 const { initUser } = require("./user");
+const { initAuth } = require("./auth");
 
 function setupServer() {
   const app = express();
@@ -32,6 +34,13 @@ function setupServer() {
 
   const userController = initUser(knex);
   app.get("/users", userController.list);
+  app.get("/users/:email", userController.find);
+  app.post("/users", userController.create);
+  app.put("/users", userController.update);
+  app.delete("/users/:email", userController.remove);
+
+  const authController = initAuth(knex);
+  app.get("/auth/:email/:password", authController.auth);
 
   return app;
 }

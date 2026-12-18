@@ -16,7 +16,7 @@ function createMemoService(repository) {
 
   const create = async (payload) => {
     // console.log("11111111", await payload.isbn);
-    const exists = await repository.findByMemo(payload.bookId, payload.page);
+    const exists = await repository.findByMemo(payload.book_id, payload.page);
     // console.log("exists~~~~~~~~~~~", exists);
     if (exists)
       return {
@@ -30,7 +30,7 @@ function createMemoService(repository) {
   };
 
   const update = async (payload) => {
-    const exists = await repository.findByMemo(payload.bookId, payload.page);
+    const exists = await repository.findByMemo(payload.book_id, payload.page);
     if (!exists)
       return {
         ok: false,

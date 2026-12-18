@@ -1,24 +1,27 @@
 const books = [
   {
     id: 1,
-    isbn: 9784873115658,
+    isbn: "9784873115658",
     title: "リーダブルコード",
     author: "Dustin Boswell",
-    Publisher: "オライリー・ジャバン",
+    publisher: "オライリー・ジャバン",
+    user_id: 3,
   },
   {
     id: 2,
-    isbn: 9784296000180,
+    isbn: "9784296000180",
     title: "オブジェクト指向でなぜつくるのか",
     author: "平澤 章",
-    Publisher: "日経BP",
+    publisher: "日経BP",
+    user_id: 4,
   },
   {
     id: 3,
-    isbn: 9784888489157,
+    isbn: "9784888489157",
     title: "あなたへの社会構成主義",
     author: "Kenneth Gergen",
-    Publisher: "ナカニシヤ出版",
+    publisher: "ナカニシヤ出版",
+    user_id: 1,
   },
 ];
 

@@ -36,7 +36,8 @@ describe("GET /memos", () => {
     if (memos.length) {
       expect(memos[0]).to.be.a("object");
       expect(memos[0]).to.has.property("id");
-      expect(memos[0]).to.has.property("bookId");
+      expect(memos[0]).to.has.property("book_id");
+      expect(memos[0]).to.has.property("user_id");
       expect(memos[0]).to.has.property("page");
       expect(memos[0]).to.has.property("text");
       expect(memos[0]).to.has.property("timestamp");
@@ -62,7 +63,8 @@ describe("POST /memos", () => {
 
   it("should retrun created memo data", async () => {
     const response = await request.post("/memos").send({
-      bookId: 1,
+      book_id: 1,
+      user_id: 3,
       page: 1000,
       text: "1000page test memo",
       timestamp: 1797552760000,
@@ -71,7 +73,8 @@ describe("POST /memos", () => {
     const memo = await JSON.parse(response.text).data;
     // console.log(memo);
     expect(memo).to.be.deep.equal({
-      bookId: 1,
+      book_id: 1,
+      user_id: 3,
       page: 1000,
       text: "1000page test memo",
       timestamp: 1797552760000,
@@ -92,7 +95,8 @@ describe("PUT /memos", () => {
 
   it("should retrun status 404", async () => {
     const response = await request.put("/memos").send({
-      bookId: 10,
+      book_id: 10,
+      user_id: 1,
       page: 100,
       text: "edited test memo",
       timestamp: 1797602760000,
@@ -104,7 +108,8 @@ describe("PUT /memos", () => {
 
   it("should retrun edited memo data", async () => {
     const response = await request.put("/memos").send({
-      bookId: 1,
+      book_id: 1,
+      user_id: 3,
       page: 100,
       text: "edited test memo",
       timestamp: 1797602760000,
@@ -113,7 +118,8 @@ describe("PUT /memos", () => {
     const memo = await JSON.parse(response.text).data;
     // console.log(memo);
     expect(memo).to.be.deep.equal({
-      bookId: 1,
+      book_id: 1,
+      user_id: 3,
       page: 100,
       text: "edited test memo",
       timestamp: 1797602760000,
@@ -147,7 +153,8 @@ describe("DELETE /memos/:bookId/:page", () => {
     // console.log(book);
     expect(book).to.be.deep.equal({
       id: 3,
-      bookId: 2,
+      book_id: 2,
+      user_id: 4,
       page: 300,
       text: "300page test memo",
       timestamp: 1797512760000,

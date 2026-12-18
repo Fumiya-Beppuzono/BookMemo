@@ -6,7 +6,7 @@ function createBookController(service) {
   };
 
   const find = async (req, res) => {
-    const result = await service.find(Number(req.params.isbn));
+    const result = await service.find(req.params.isbn);
     if (result.ok) {
       res.status(200).json({ data: result.data });
     } else {
@@ -28,7 +28,7 @@ function createBookController(service) {
 
   const remove = async (req, res) => {
     // console.log("333333333", req.params.isbn);
-    const result = await service.remove(Number(req.params.isbn));
+    const result = await service.remove(req.params.isbn);
     if (result.ok) {
       res.status(200).json({ data: result.data });
     } else {
