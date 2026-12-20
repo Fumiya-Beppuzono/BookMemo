@@ -9,7 +9,7 @@ exports.up = function (knex) {
     table.string("name").notNullable();
     table.string("salt").notNullable();
     table.string("hashed_password").unique().notNullable();
-    table.boolean("publish").defaultTo(false).notNullable();
+    table.boolean("is_publish").defaultTo(false).notNullable();
     table.timestamp("created_at").defaultTo(knex.fn.now()).notNullable();
   });
 };

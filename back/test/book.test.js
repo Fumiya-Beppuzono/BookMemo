@@ -3,15 +3,32 @@ const chaiHttp = require("chai-http");
 const { setupServer } = require("../src/server");
 const { json } = require("express");
 
+const db = require("../src/db");
+
 const app = setupServer();
 const expect = chai.expect;
 chai.use(chaiHttp);
 
+async function resetDb() {
+  await db.migrate.forceFreeMigrationsLock();
+  await db.migrate.rollback({ all: true });
+  await db.migrate.latest();
+  await db.seed.run();
+}
+
+// before(async () => {
+//   await db.migrate.forceFreeMigrationsLock();
+//   await db.migrate.rollback({ all: true });
+//   await db.migrate.latest();
+//   await db.seed.run();
+// });
+
 describe("GET /api", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {
@@ -27,8 +44,9 @@ describe("GET /api", () => {
 describe("GET /books", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {
@@ -65,8 +83,9 @@ describe("GET /books", () => {
 describe("GET /books/:isbn", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {
@@ -95,8 +114,9 @@ describe("GET /books/:isbn", () => {
 describe("POST /books", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {
@@ -138,8 +158,9 @@ describe("POST /books", () => {
 describe("DELETE /books", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {

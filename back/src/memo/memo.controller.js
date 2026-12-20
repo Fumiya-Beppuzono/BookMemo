@@ -40,9 +40,10 @@ function createMemoController(service) {
 
   const remove = async (req, res) => {
     const bookId = req.params.bookId ? Number(req.params.bookId) : undefined;
+    const userId = req.params.userId ? Number(req.params.userId) : undefined;
     const page = req.params.page ? Number(req.params.page) : undefined;
 
-    const result = await service.remove(bookId, page);
+    const result = await service.remove(bookId, userId, page);
     if (result.ok) {
       res.status(200).json({ data: result.data });
     } else {

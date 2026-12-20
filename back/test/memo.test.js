@@ -3,15 +3,32 @@ const chaiHttp = require("chai-http");
 const { setupServer } = require("../src/server");
 const { json } = require("express");
 
+const db = require("../src/db");
+
 const app = setupServer();
 const expect = chai.expect;
 chai.use(chaiHttp);
 
-describe("GET /memos", () => {
+async function resetDb() {
+  await db.migrate.forceFreeMigrationsLock();
+  await db.migrate.rollback({ all: true });
+  await db.migrate.latest();
+  await db.seed.run();
+}
+
+// before(async () => {
+//   await db.migrate.forceFreeMigrationsLock();
+//   await db.migrate.rollback({ all: true });
+//   await db.migrate.latest();
+//   await db.seed.run();
+// });
+
+describe("GET /memos/:bookId", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {
@@ -40,7 +57,7 @@ describe("GET /memos", () => {
       expect(memos[0]).to.has.property("user_id");
       expect(memos[0]).to.has.property("page");
       expect(memos[0]).to.has.property("text");
-      expect(memos[0]).to.has.property("timestamp");
+      expect(memos[0]).to.has.property("created_at");
     }
   });
 
@@ -53,8 +70,9 @@ describe("GET /memos", () => {
 describe("POST /memos", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {
@@ -67,7 +85,6 @@ describe("POST /memos", () => {
       user_id: 3,
       page: 1000,
       text: "1000page test memo",
-      timestamp: 1797552760000,
     });
     // responseはオブジェクト、response.textは文字列なので、一旦JSON.parseでオブジェクトにしてからdataを取り出す
     const memo = await JSON.parse(response.text).data;
@@ -77,7 +94,6 @@ describe("POST /memos", () => {
       user_id: 3,
       page: 1000,
       text: "1000page test memo",
-      timestamp: 1797552760000,
     });
   });
 });
@@ -85,8 +101,9 @@ describe("POST /memos", () => {
 describe("PUT /memos", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {
@@ -99,7 +116,6 @@ describe("PUT /memos", () => {
       user_id: 1,
       page: 100,
       text: "edited test memo",
-      timestamp: 1797602760000,
     });
     // responseはオブジェクト、response.textは文字列なので、一旦JSON.parseでオブジェクトにしてからdataを取り出す
     // console.log(memo);
@@ -112,7 +128,6 @@ describe("PUT /memos", () => {
       user_id: 3,
       page: 100,
       text: "edited test memo",
-      timestamp: 1797602760000,
     });
     // responseはオブジェクト、response.textは文字列なので、一旦JSON.parseでオブジェクトにしてからdataを取り出す
     const memo = await JSON.parse(response.text).data;
@@ -122,16 +137,16 @@ describe("PUT /memos", () => {
       user_id: 3,
       page: 100,
       text: "edited test memo",
-      timestamp: 1797602760000,
     });
   });
 });
 
-describe("DELETE /memos/:bookId/:page", () => {
+describe("DELETE /memos/:bookId/:rserId/:page", () => {
   let request;
 
-  before(() => {
+  before(async () => {
     request = chai.request(app).keepOpen();
+    await resetDb();
   });
 
   after(() => {
@@ -144,7 +159,7 @@ describe("DELETE /memos/:bookId/:page", () => {
   });
 
   it("should retrun status 200 and deleted memo data", async () => {
-    const response = await request.delete("/memos/2/300");
+    const response = await request.delete("/memos/2/4/300");
     expect(response).to.have.status(200);
 
     // responseはオブジェクト、response.textは文字列なので、一旦JSON.parseでオブジェクトにしてからdataを取り出す
@@ -157,7 +172,6 @@ describe("DELETE /memos/:bookId/:page", () => {
       user_id: 4,
       page: 300,
       text: "300page test memo",
-      timestamp: 1797512760000,
     });
   });
 });

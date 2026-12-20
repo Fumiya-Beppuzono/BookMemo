@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint",
-    "test": "mocha test && npm run lint",
+    "test": "mocha test --require test/hooks.js && npm run lint",
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "make-migration": "npx knex migrate:make --knexfile knexfile.js",

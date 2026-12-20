@@ -25,14 +25,14 @@ const books = [
   },
 ];
 
-function createBookRepository(knex, table = books) {
+function createBookRepository(knex, table = "books") {
   /**
    * @param {number} limit - 本データの最大数（制限）
    * @return {Promise<Array>} - すべての本データ
    */
   const list = async (limit = 100) => {
-    // return await knex.select().table(table).limit(limit);
-    return books;
+    return await knex.select().table(table).limit(limit);
+    // return books;
   };
 
   /**
@@ -40,10 +40,11 @@ function createBookRepository(knex, table = books) {
    * @return {Promise<Object|undefined>} id に合致する本データ、不合致の場合は undefined
    */
   const findByIsbn = async (isbn) => {
-    const result = books.find((book) => book.isbn === isbn);
-    // console.log("++++++++++++", result);
-    // if (result === -1) return;
-    return result;
+    return await knex.select().table(table).where({ isbn: isbn }).first();
+    // const result = books.find((book) => book.isbn === isbn);
+    // // console.log("++++++++++++", result);
+    // // if (result === -1) return;
+    // return result;
   };
 
   /**
@@ -51,9 +52,13 @@ function createBookRepository(knex, table = books) {
    * @return {Promise<Object>} - 作成された本の全データ
    */
   const create = async (payload) => {
-    books.push(payload);
-    // console.log("repo+++++++++++", payload);
-    return payload;
+    const returnData = await knex
+      .insert(payload, ["isbn", "title", "author", "publisher", "user_id"])
+      .table(table);
+    return returnData[0];
+    // books.push(payload);
+    // // console.log("repo+++++++++++", payload);
+    // return payload;
   };
 
   /**
@@ -61,10 +66,11 @@ function createBookRepository(knex, table = books) {
    * @return {Promise<Object>} - 削除された本のすべてのデータ
    */
   const remove = async (isbn) => {
-    // const returnData = await knex.table(table).where({ id: id }).del('*');
-    const result = books.find((book) => book.isbn === isbn);
-    // console.log("remove", result);
-    return result;
+    const returnData = await knex.table(table).where({ isbn: isbn }).del("*");
+    return returnData[0];
+    // const result = books.find((book) => book.isbn === isbn);
+    // // console.log("remove", result);
+    // return result;
   };
 
   return { list, findByIsbn, create, remove };

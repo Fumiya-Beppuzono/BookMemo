@@ -1,6 +1,6 @@
 function createMemoService(repository) {
   const list = async (bookId) => {
-    return await repository.list();
+    return await repository.list(bookId);
   };
 
   const find = async (bookId, page) => {
@@ -16,7 +16,11 @@ function createMemoService(repository) {
 
   const create = async (payload) => {
     // console.log("11111111", await payload.isbn);
-    const exists = await repository.findByMemo(payload.book_id, payload.page);
+    const exists = await repository.findByMemo(
+      payload.book_id,
+      payload.user_id,
+      payload.page,
+    );
     // console.log("exists~~~~~~~~~~~", exists);
     if (exists)
       return {
@@ -30,7 +34,11 @@ function createMemoService(repository) {
   };
 
   const update = async (payload) => {
-    const exists = await repository.findByMemo(payload.book_id, payload.page);
+    const exists = await repository.findByMemo(
+      payload.book_id,
+      payload.user_id,
+      payload.page,
+    );
     if (!exists)
       return {
         ok: false,
@@ -41,11 +49,11 @@ function createMemoService(repository) {
     return { ok: true, data: updated };
   };
 
-  const remove = async (bookId, page) => {
-    const result = await repository.findByMemo(bookId, page);
+  const remove = async (bookId, userId, page) => {
+    const result = await repository.findByMemo(bookId, userId, page);
     if (!result) return { ok: false, status: 404, message: "memo not found" };
 
-    const removeMemo = await repository.remove(bookId, page);
+    const removeMemo = await repository.remove(bookId, userId, page);
     return { ok: true, data: removeMemo };
   };
 

@@ -19,20 +19,20 @@ function setupServer() {
     res.status(200).send("Hello BookMemo");
   });
 
-  const bookController = initBook(knex);
+  const bookController = initBook(db);
   app.get("/books", bookController.list);
   app.get("/books/:isbn", bookController.find);
   app.post("/books", bookController.create);
   app.delete("/books/:isbn", bookController.remove);
 
-  const memoController = initMemo(knex);
+  const memoController = initMemo(db);
   app.get("/memos/:bookId", memoController.list);
   app.get("/memos/:bookId/:page", memoController.find);
   app.post("/memos", memoController.create);
   app.put("/memos", memoController.update);
-  app.delete("/memos/:bookId/:page", memoController.remove);
+  app.delete("/memos/:bookId/:userId/:page", memoController.remove);
 
-  const userController = initUser(knex);
+  const userController = initUser(db);
   app.get("/users", userController.list);
   app.get("/users/:email", userController.find);
   app.post("/users", userController.create);

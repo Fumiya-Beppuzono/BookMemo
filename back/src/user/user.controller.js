@@ -1,7 +1,6 @@
 function createUserController(service) {
   const list = async (req, res) => {
-    const limit = req.query.limit ? Number(req.query.limit) : undefined;
-    const users = await service.list(limit);
+    const users = await service.list();
     res.status(200).json({ data: users });
   };
 
