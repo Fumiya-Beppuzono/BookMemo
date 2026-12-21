@@ -27,7 +27,8 @@ function setupServer() {
 
   const memoController = initMemo(db);
   app.get("/memos/:bookId", memoController.list);
-  app.get("/memos/:bookId/:page", memoController.find);
+  // app.get("/memos/:bookId/:page", memoController.find);
+  app.get("/memos/:bookId/:userId", memoController.userBookMemo);
   app.post("/memos", memoController.create);
   app.put("/memos", memoController.update);
   app.delete("/memos/:bookId/:userId/:page", memoController.remove);
@@ -39,7 +40,7 @@ function setupServer() {
   app.put("/users", userController.update);
   app.delete("/users/:email", userController.remove);
 
-  const authController = initAuth(knex);
+  const authController = initAuth(db);
   app.get("/auth/:email/:password", authController.auth);
 
   return app;

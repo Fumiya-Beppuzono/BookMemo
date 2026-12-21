@@ -1,7 +1,6 @@
 const chai = require("chai");
 const chaiHttp = require("chai-http");
 const { setupServer } = require("../src/server");
-const { json } = require("express");
 
 const db = require("../src/db");
 
@@ -15,13 +14,6 @@ async function resetDb() {
   await db.migrate.latest();
   await db.seed.run();
 }
-
-// before(async () => {
-//   await db.migrate.forceFreeMigrationsLock();
-//   await db.migrate.rollback({ all: true });
-//   await db.migrate.latest();
-//   await db.seed.run();
-// });
 
 describe("GET /memos/:bookId", () => {
   let request;

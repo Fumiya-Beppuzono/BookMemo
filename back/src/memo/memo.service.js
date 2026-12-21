@@ -3,6 +3,17 @@ function createMemoService(repository) {
     return await repository.list(bookId);
   };
 
+  const userBookMemo = async (bookId, userId) => {
+    const memos = await repository.userBookMemo(bookId, userId);
+    if (!memos)
+      return {
+        ok: false,
+        status: 404,
+        message: "this memos are not found",
+      };
+    return { ok: true, data: memos };
+  };
+
   const find = async (bookId, page) => {
     const memo = await repository.findByMemo(bookId, page);
     if (!memo)
@@ -57,7 +68,7 @@ function createMemoService(repository) {
     return { ok: true, data: removeMemo };
   };
 
-  return { list, find, create, update, remove };
+  return { list, userBookMemo, find, create, update, remove };
 }
 
 module.exports = { createMemoService };

@@ -1,7 +1,7 @@
 function createBookController(service) {
   const list = async (req, res) => {
-    const limit = req.query.limit ? Number(req.query.limit) : undefined;
-    const books = await service.list(limit);
+    const userId = req.query.userId ? Number(req.query.userId) : undefined;
+    const books = await service.list(userId);
     res.status(200).json({ data: books });
   };
 

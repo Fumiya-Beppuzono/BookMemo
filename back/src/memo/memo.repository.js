@@ -44,6 +44,17 @@ function createMemoRepository(knex, table = "memos") {
   };
 
   /**
+   * @param {number} id - 本のid
+   * @return {Promise<Array>} - １冊の本に対するすべてのメモデータ
+   */
+  const userBookMemo = async (bookId, userId) => {
+    return await knex
+      .select()
+      .table(table)
+      .where({ book_id: bookId, user_id: userId });
+  };
+
+  /**
    * @param {number} bookId - 本のid
    * @param {number} page - メモのページ
    * @return {Promise<Object|undefined>} bookId, page に合致するメモデータ、不合致の場合は undefined
@@ -124,7 +135,7 @@ function createMemoRepository(knex, table = "memos") {
     // return memos.find((memo) => memo.book_id === bookId && memo.page === page);
   };
 
-  return { list, findByMemo, create, update, remove };
+  return { list, userBookMemo, findByMemo, create, update, remove };
 }
 
 module.exports = { createMemoRepository };

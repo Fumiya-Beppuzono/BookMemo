@@ -1,11 +1,27 @@
-import { useState, useContext } from "react";
+import { motion } from "motion/react";
+import { AppBar, Toolbar, Typography } from "@mui/material";
 
 export function Header() {
   return (
-    <>
-      <div>
-        <h1>Book Memo</h1>
-      </div>
-    </>
+    <AppBar
+      position="sticky"
+      sx={{ backgroundColor: "#000" }}
+      component={motion.header}
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
+      <Toolbar>
+        <Typography
+          variant="h3"
+          sx={{
+            fontWeight: "bold",
+            letterSpacing: 1,
+          }}
+        >
+          Book Memo
+        </Typography>
+      </Toolbar>
+    </AppBar>
   );
 }

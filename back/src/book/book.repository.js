@@ -27,12 +27,11 @@ const books = [
 
 function createBookRepository(knex, table = "books") {
   /**
-   * @param {number} limit - 本データの最大数（制限）
-   * @return {Promise<Array>} - すべての本データ
+   * @param {number} userId - 本データをとってくるユーザーID
+   * @return {Promise<Array>} - 指定されたユーザーのすべての本データ
    */
-  const list = async (limit = 100) => {
-    return await knex.select().table(table).limit(limit);
-    // return books;
+  const list = async (userId) => {
+    return await knex.select().table(table).where({ user_id: userId });
   };
 
   /**

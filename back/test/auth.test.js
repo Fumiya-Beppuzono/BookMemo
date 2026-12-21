@@ -1,7 +1,6 @@
 const chai = require("chai");
 const chaiHttp = require("chai-http");
 const { setupServer } = require("../src/server");
-const { json } = require("express");
 
 const db = require("../src/db");
 
@@ -15,13 +14,6 @@ async function resetDb() {
   await db.migrate.latest();
   await db.seed.run();
 }
-
-// before(async () => {
-//   await db.migrate.forceFreeMigrationsLock();
-//   await db.migrate.rollback({ all: true });
-//   await db.migrate.latest();
-//   await db.seed.run();
-// });
 
 describe("GET /auth/:email/:password", () => {
   let request;
@@ -59,15 +51,14 @@ describe("GET /auth/:email/:password", () => {
   it("should return user data", async () => {
     const response = await request.get("/auth/fumiya@mail.com/password");
     const user = JSON.parse(response.text).data;
-    // console.log(users);
-    if (!Object.keys(user).length === 0) {
+    // console.log(user);
+    if (Object.keys(user).length) {
       expect(user).to.has.property("id");
       expect(user).to.has.property("email");
       expect(user).to.has.property("name");
-      expect(user).to.has.property("salt");
-      expect(user).to.has.property("hashed_password");
-      expect(user).to.has.property("publish");
-      expect(user).to.has.property("timestamp");
+      expect(user).to.has.property("is_publish");
+      expect(user).to.not.has.property("salt");
+      expect(user).to.not.has.property("hashed_password");
     }
   });
 });

@@ -1,6 +1,6 @@
 function createBookService(repository) {
-  const list = async (limit) => {
-    return await repository.list(limit);
+  const list = async (userId) => {
+    return await repository.list(userId);
   };
 
   const find = async (isbn) => {

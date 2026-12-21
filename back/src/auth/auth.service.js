@@ -10,7 +10,7 @@ const authenticateUser = (salt, password, hashedPassword) => {
 function createAuthService(repository) {
   const auth = async (email, password) => {
     const user = await repository.findByUser(email, password);
-    // メールアドレスかパスワードが違った場合、どちらが違うか悟られないようにどっちが違っても401を返す
+    // メールアドレスかパスワードが違った場合、どちらが違うか悟られないようにどっちが違っても401と同じメッセージを返す
     if (!user)
       return {
         ok: false,
@@ -25,7 +25,13 @@ function createAuthService(repository) {
         status: 401,
         message: "email or password is incorrect",
       };
-    return { ok: true, data: user };
+    const returnData = {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      is_publish: user.is_publish,
+    };
+    return { ok: true, data: returnData };
   };
 
   return { auth };

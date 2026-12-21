@@ -6,11 +6,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/api": {
+      // /api と /books の両方をまとめて転送する
+      "^/(api|books|memo|users|auth)": {
         target: "http://localhost:3000",
-      },
-      "/books": {
-        target: "http://localhost:3000",
+        changeOrigin: true,
       },
     },
   },

@@ -1,7 +1,6 @@
 const chai = require("chai");
 const chaiHttp = require("chai-http");
 const { setupServer } = require("../src/server");
-const { json } = require("express");
 
 const db = require("../src/db");
 
@@ -15,13 +14,6 @@ async function resetDb() {
   await db.migrate.latest();
   await db.seed.run();
 }
-
-// before(async () => {
-//   await db.migrate.forceFreeMigrationsLock();
-//   await db.migrate.rollback({ all: true });
-//   await db.migrate.latest();
-//   await db.seed.run();
-// });
 
 describe("GET /api", () => {
   let request;
@@ -41,7 +33,7 @@ describe("GET /api", () => {
   });
 });
 
-describe("GET /books", () => {
+describe("GET /books/?userId=", () => {
   let request;
 
   before(async () => {
@@ -54,19 +46,14 @@ describe("GET /books", () => {
   });
 
   it("should return status 200", async () => {
-    const response = await request.get("/books");
+    const response = await request.get("/books?userId=1");
     expect(response).to.have.status(200);
   });
 
-  it("should return book data list", async () => {
-    const response = await request.get("/books");
+  it("should return user's book data list", async () => {
+    const response = await request.get("/books/?userId=2");
     const books = JSON.parse(response.text).data;
     expect(books).to.be.a("array");
-  });
-
-  it("should return all book data list", async () => {
-    const response = await request.get("/books");
-    const books = JSON.parse(response.text).data;
     // console.log(books);
     if (books.length) {
       expect(books[0]).to.be.a("object");

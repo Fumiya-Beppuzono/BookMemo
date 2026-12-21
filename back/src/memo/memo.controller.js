@@ -5,6 +5,13 @@ function createMemoController(service) {
     res.status(200).json({ data: memos });
   };
 
+  const userBookMemo = async (req, res) => {
+    const bookId = req.params.bookId ? Number(req.params.bookId) : undefined;
+    const userId = req.params.userId ? Number(req.params.userId) : undefined;
+    const memos = await service.userBookMemo(bookId, userId);
+    res.status(200).json(memos);
+  };
+
   const find = async (req, res) => {
     const result = await service.find(
       Number(req.params.bookId),
@@ -51,7 +58,7 @@ function createMemoController(service) {
     }
   };
 
-  return { list, find, create, update, remove };
+  return { list, userBookMemo, find, create, update, remove };
 }
 
 module.exports = { createMemoController };

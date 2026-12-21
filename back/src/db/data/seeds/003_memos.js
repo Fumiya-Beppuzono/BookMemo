@@ -27,8 +27,62 @@ exports.seed = async function (knex) {
     {
       book_id: 3,
       user_id: 1,
+      page: 5,
+      text: "著者からの「私はあなたとどう向き合えばいいだろうか」という言葉に温かみを感じた",
+    },
+    {
+      book_id: 3,
+      user_id: 1,
+      page: 300,
+      text: "難しい言葉が多い",
+    },
+    {
+      book_id: 3,
+      user_id: 1,
       page: 400,
-      text: "400page test memo",
+      text: "このページがまとめになっている",
+    },
+    {
+      book_id: 4,
+      user_id: 1,
+      page: 150,
+      text: "フェルマーの最終定理自体は簡単な公式だ",
+    },
+    {
+      book_id: 4,
+      user_id: 1,
+      page: 200,
+      text: "熱い展開",
+    },
+    {
+      book_id: 4,
+      user_id: 1,
+      page: 300,
+      text: "努力したけど叶わず死んでいった研究者",
+    },
+    {
+      book_id: 7,
+      user_id: 1,
+      page: 100,
+      text: "ここからP150までjsの復習にもってこい",
+    },
+    {
+      book_id: 7,
+      user_id: 1,
+      page: 200,
+      text: "cssについての記述が多過ぎ",
+    },
+    {
+      book_id: 7,
+      user_id: 1,
+      page: 250,
+      text: "色々なFormの例がそのまま使えそう",
+    },
+    {
+      book_id: 7,
+      user_id: 1,
+      page: 350,
+      text: "やっとuseEffect出てきた",
     },
   ]);
 };
