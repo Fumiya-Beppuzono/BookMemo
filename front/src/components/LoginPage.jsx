@@ -14,7 +14,7 @@ export const LoginPage = ({ setIsAuth, setUser }) => {
   const [password, setPassword] = useState("");
 
   const handleSubmit = async (e) => {
-    // e.preventDefault();
+    e.preventDefault();
     const res = await fetch(`/auth/${email}/${password}`);
     const body = await res.json();
     const user = body.data;

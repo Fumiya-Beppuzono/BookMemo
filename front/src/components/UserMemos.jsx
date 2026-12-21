@@ -45,6 +45,8 @@ export function UserMemos() {
     const text = await res.json();
     console.log(text);
     // 画面上のメモ一覧データの更新
+    // 本を切り替えたらApp.jsxのuseEffectでfetchが動いてメモデータを読み込むので、
+    // ここでは表示のみ更新することで余計な通信をしない
     setUserMemos((memos) =>
       memos.map((item) =>
         item.id === memo.id ? { ...item, text: editText } : item,
@@ -72,6 +74,8 @@ export function UserMemos() {
     });
 
     // 画面上のメモ一覧データの更新
+    // 保存ボタンと同じく、本を切り替えたらApp.jsxのuseEffectでfetchが動いてメモデータを読み込むので、
+    // ここでは表示のみ更新することで余計な通信をしない
     setUserMemos((memos) => memos.filter((item) => !(item.id === memo.id)));
   };
 
