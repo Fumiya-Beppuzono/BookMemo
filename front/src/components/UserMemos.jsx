@@ -35,13 +35,15 @@ export function UserMemos() {
       book_id: bookId,
       user_id: userId,
       page: memo.page,
-      text: memo.text,
+      text: editText,
     };
-    await fetch("/memos", {
+    const res = await fetch("/memos", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
+    const text = await res.json();
+    console.log(text);
     // 画面上のメモ一覧データの更新
     setUserMemos((memos) =>
       memos.map((item) =>

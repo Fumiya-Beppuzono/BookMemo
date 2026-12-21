@@ -64,7 +64,6 @@ export const EditMemo = () => {
           value={page}
           onChange={(e) => setPage(e.target.value)}
           sx={{ width: "240px" }}
-          s
         />
 
         {/* メモ欄（複数行） */}
@@ -87,7 +86,7 @@ export const EditMemo = () => {
         </Box>
       </Stack>
       <UserMemos />
-      <QuestionAi />
+      {/* <QuestionAi /> */}
     </Box>
   );
 };
