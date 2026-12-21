@@ -13,7 +13,7 @@
     "migrate-down": "npx knex migrate:down --knexfile knexfile.js",
     "make-seed": "npx knex seed:make --knexfile knexfile.js",
     "seed-data": "npx knex seed:run --knexfile knexfile.js",
-    "build": "cd ../front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public && cd ../back && npm run migrate-latest && npm run seed-data"
+    "build": "cd ../front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public && cd ../back && npm install && npm run migrate-latest && npm run seed-data"
   },
   "keywords": [],
   "author": "",
